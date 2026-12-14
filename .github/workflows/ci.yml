@@ -30,17 +30,17 @@ jobs:
   # Self-test: call each reusable workflow the way a product repo does, on fixtures rendered by the skills,
   # with the platform scripts taken from the commit under test.
   reusable-tofu:
-    uses: ./.github/workflows/reusable-tofu-module.yml
+    uses: $/.github/workflows/reusable-tofu-module.yml
     with:
       path: fixtures/modules/demo-bucket
       platform-ref: ${{ github.event.pull_request.head.sha || github.sha }}
   reusable-k8s:
-    uses: ./.github/workflows/reusable-k8s-app.yml
+    uses: $/.github/workflows/reusable-k8s-app.yml
     with:
       path: fixtures/apps/hello-api
       platform-ref: ${{ github.event.pull_request.head.sha || github.sha }}
   reusable-prometheus:
-    uses: ./.github/workflows/reusable-prometheus-rules.yml
+    uses: $/.github/workflows/reusable-prometheus-rules.yml
     with:
       path: fixtures/monitoring
       platform-ref: ${{ github.event.pull_request.head.sha || github.sha }}
