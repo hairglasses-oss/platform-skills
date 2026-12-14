@@ -126,13 +126,15 @@
       ]
     }
   ],
+  "license_status": "present",
   "files": {
     "SECURITY.md": true,
     "LICENSE": true,
     ".github/CODEOWNERS": true,
     ".github/dependabot.yml": true,
     ".github/workflows/security.yml": true,
-    ".github/workflows/scorecard.yml": true
+    ".github/workflows/scorecard.yml": true,
+    ".githooks/pre-commit": true
   },
   "codeowners": [
     "example-owner"
