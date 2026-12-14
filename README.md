@@ -33,7 +33,7 @@ engineer asks the agent  ->  skill interviews (only the exposed knobs)
 ## Install
 In Claude Code:
 ```
-/plugin marketplace add AustinRP2008/platform-skills
+/plugin marketplace add hairglasses-oss/platform-skills
 /plugin install cloud-requests@platform-skills
 ```
 Other agents that read the Agent Skills format can use the `plugins/*/skills/*` folders directly.
@@ -47,7 +47,7 @@ scripts/validate-plugins.sh  # marketplace structure, offline: entries -> plugin
                              # is installed (exit 0 clean, 1 findings, 3 unparsable manifest)
 scripts/test-skills.sh       # every skill end to end, each with red controls that must fail for the right reason
 ```
-The cluster-request skill plans against [tofu-modules](https://github.com/AustinRP2008/tofu-modules);
+The cluster-request skill plans against [tofu-modules](https://github.com/hairglasses-oss/tofu-modules);
 set `PLATFORM_MODULES_SOURCE=<path>/modules` to use a local checkout.
 
 ## Reusable workflows
