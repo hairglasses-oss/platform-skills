@@ -17,7 +17,7 @@ catalog=$(cat "$here/assets/addons.json")
 denials=$(jq -r --argjson envs "$envs" --argjson catalog "$catalog" '
   def ttl_hours: ((.spec.ttl // "") | capture("^(?<h>[0-9]+)h$") | .h | tonumber) // 0;
   .spec as $s | ttl_hours as $h |
-  ( if .apiVersion != "platform.local/v1alpha1" or .kind != "ClusterRequest" then "apiVersion/kind must be platform.local/v1alpha1 ClusterRequest" else empty end ),
+  ( if .apiVersion != "platform.example.test/v1alpha1" or .kind != "ClusterRequest" then "apiVersion/kind must be platform.example.test/v1alpha1 ClusterRequest" else empty end ),
   ( if (.metadata.name // "" | test("^[a-z][a-z0-9-]{2,38}[a-z0-9]$")) then empty else "metadata.name must be 4-40 chars kebab-case" end ),
   ( if (.metadata.team // "" | test("^[a-z][a-z0-9-]+$")) then empty else "metadata.team must be kebab-case" end ),
   ( if ($s.provider | IN("gke","eks")) then empty else "spec.provider must be gke or eks" end ),

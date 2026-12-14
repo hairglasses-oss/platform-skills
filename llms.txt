@@ -1,0 +1,34 @@
+# platform-skills
+
+> Self-service Agent Skills and deterministic validation scripts for OpenTofu modules, Kubernetes golden paths, Prometheus SLO alerts, cluster requests, CI onboarding, golden images, GitHub repository compliance, Argo CD apps, and Ansible playbooks.
+
+## Core Documentation
+
+- [README.md](README.md): Plugin matrix, install commands, and local check suite overview.
+- [AGENTS.md](AGENTS.md): Local checks, reusable-workflow gotchas, commit rules, and public-safety boundaries (mirrored to `CLAUDE.md` and `GEMINI.md`).
+
+## Validation Scripts
+
+- [scripts/lint-skills.sh](scripts/lint-skills.sh): Checks `SKILL.md` frontmatter, descriptions, sizes, and executable scripts.
+- [scripts/validate-plugins.sh](scripts/validate-plugins.sh): Offline marketplace and plugin manifest validation.
+- [scripts/test-skills.sh](scripts/test-skills.sh): End-to-end offline tests across all skills and fixtures.
+
+## Plugins
+
+- `plugins/iac`: `scaffolding-tofu-module`
+- `plugins/k8s`: `deploying-k8s-golden-path`
+- `plugins/observability`: `adding-prometheus-alert`
+- `plugins/cloud-requests`: `requesting-k8s-cluster`
+- `plugins/delivery`: `onboarding-repo-ci`
+- `plugins/images`: `building-golden-image`
+- `plugins/github`: `creating-github-repo`
+- `plugins/gitops`: `creating-argocd-app`
+- `plugins/ansible`: `writing-ansible-playbook`
+
+## Governance
+
+- [LICENSE](LICENSE): MIT License.
+- [SECURITY.md](SECURITY.md): Private vulnerability reporting policy.
+- [AI_POLICY.md](AI_POLICY.md): AI-assisted contribution rules and zero-attribution policy.
+- [CONTRIBUTING.md](CONTRIBUTING.md): Pull request and local verification guidelines.
+- [SUPPORT.md](SUPPORT.md): Support channels and redacted reporting guidance.

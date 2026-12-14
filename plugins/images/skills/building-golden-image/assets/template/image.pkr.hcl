@@ -42,8 +42,8 @@ source "docker" "base" {
     "WORKDIR /home/app",
     "LABEL org.opencontainers.image.title=${var.name}",
     "LABEL org.opencontainers.image.base.name=${var.base}",
-    "LABEL platform.local/owner=${var.owner}",
-    "LABEL platform.local/channel=${var.channel}",
+    "LABEL platform.example.test/owner=${var.owner}",
+    "LABEL platform.example.test/channel=${var.channel}",
   ]
 }
 

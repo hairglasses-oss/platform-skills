@@ -24,7 +24,7 @@ out="$dest/$name.yaml"
 [[ -e $out ]] && { echo "refusing: $out exists (edit it, or pick another name)" >&2; exit 65; }
 mkdir -p "$dest"
 {
-  echo "apiVersion: platform.local/v1alpha1"
+  echo "apiVersion: platform.example.test/v1alpha1"
   echo "kind: ClusterRequest"
   echo "metadata:"
   echo "  name: $name"
