@@ -17,6 +17,6 @@ uid=$(docker run --rm --entrypoint id "$ref" -u) || { echo "DENY image does not 
 if [[ $uid == 0 ]]; then echo "DENY image runs as root"; fail=1; else echo "ok runs as uid $uid"; fi
 leftover=$(docker run --rm --entrypoint sh "$ref" -c 'ls /var/lib/apt/lists 2>/dev/null | grep -vc "^lock$\|^partial$\|^auxfiles$" || true')
 if [[ ${leftover:-0} -gt 0 ]]; then echo "DENY apt lists left in image ($leftover files)"; fail=1; else echo "ok no package-manager cache"; fi
-docker image inspect "$ref" --format '{{json .Config.Labels}}' | jq -e '."platform.local/owner"' >/dev/null || { echo "DENY owner label missing"; fail=1; }
+docker image inspect "$ref" --format '{{json .Config.Labels}}' | jq -e '."platform.example.test/owner"' >/dev/null || { echo "DENY owner label missing"; fail=1; }
 if [[ $fail -ne 0 ]]; then echo "FAIL"; exit 1; fi
 echo "PASS $ref"

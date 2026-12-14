@@ -20,7 +20,7 @@ chmod +x "$out/files/harden.sh"
 read -ra pkgs <<< "$packages"
 pk=$(printf '%s\n' "${pkgs[@]}" | jq -R . | jq -sc .)
 {
-  echo "apiVersion: platform.local/v1alpha1"
+  echo "apiVersion: platform.example.test/v1alpha1"
   echo "kind: GoldenImage"
   echo "metadata:"
   echo "  name: $name"
